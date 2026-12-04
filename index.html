@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLASS CAFE</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>CLASS CAFE</h1>
+
+    <button id="cart-button">
+        🛒 장바구니 (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<!-- QR 주문 전용 테이블 표시 영역 -->
+<div id="table-display" hidden>
+    <span class="table-label">YOUR TABLE</span>
+    <strong id="table-number"></strong>
+    <p>이 테이블에서 주문하고 있어요.</p>
+</div>
+
+<main>
+
+    <!-- 메뉴 화면 -->
+    <section id="menu-page">
+        <h2>오늘의 메뉴</h2>
+
+        <div class="menu-container">
+            <div class="menu-card">
+                <h3>연유라떼</h3>
+                <p>3,000원</p>
+                <button data-id="1">메뉴 선택</button>
+            </div>
+
+            <div class="menu-card">
+                <h3>복숭아 아이스티</h3>
+                <p>2,000원</p>
+                <button data-id="2">메뉴 선택</button>
+            </div>
+
+            <div class="menu-card">
+                <h3>아메리카노</h3>
+                <p>2,000원</p>
+                <button data-id="3">메뉴 선택</button>
+            </div>
+
+            <div class="menu-card">
+                <h3>에스프레소</h3>
+                <p>1,500원</p>
+                <button data-id="4">메뉴 선택</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 장바구니 화면 -->
+    <section id="cart-page" hidden>
+        <button id="back-button">← 메뉴로 돌아가기</button>
+        <h2>장바구니</h2>
+
+        <div id="cart-list"></div>
+
+        <h3>총 금액: <span id="total-price">0</span>원</h3>
+        <button id="checkout-button">주문하기</button>
+    </section>
+
+    <!-- 주문자 정보 화면 -->
+    <section id="checkout-page" hidden>
+        <button id="checkout-back-button">← 장바구니로</button>
+
+        <h2>주문자 정보</h2>
+        <p id="order-route"></p>
+
+        <form id="order-form">
+            <label for="customer-name">이름</label>
+            <input
+                type="text"
+                id="customer-name"
+                placeholder="이름을 입력해 주세요"
+                required
+            >
+
+            <label for="customer-phone">휴대전화 번호</label>
+            <input
+                type="tel"
+                id="customer-phone"
+                placeholder="010-0000-0000"
+                pattern="01[016789]-?[0-9]{3,4}-?[0-9]{4}"
+                required
+            >
+
+            <label class="consent-label">
+                <input type="checkbox" id="sms-consent">
+                주문 진행 상황을 문자로 받겠습니다.
+            </label>
+
+            <p class="privacy-notice">
+                입력한 연락처는 주문 안내 목적으로만 사용하며,
+                행사 종료 후 정해진 기간 내에 삭제합니다.
+            </p>
+
+            <h3>주문 금액: <span id="checkout-total">0</span>원</h3>
+
+            <button type="submit">결제 방법 선택</button>
+        </form>
+    </section>
+
+    <!-- 결제 화면 -->
+    <section id="payment-page" hidden>
+        <button id="payment-back-button">← 주문자 정보로</button>
+
+        <h2>주문 및 결제</h2>
+
+        <h3>주문 내역</h3>
+        <div id="payment-order-list"></div>
+
+        <div class="payment-total-box">
+            <h3>
+                총 결제 금액:
+                <span id="payment-total">0</span>원
+            </h3>
+        </div>
+
+        <h3>결제 방법을 선택해 주세요.</h3>
+
+        <div class="payment-option">
+            <label>
+                <input type="radio" name="payment-method" value="cash">
+                <strong>현금 결제</strong>
+            </label>
+            <p>주문 접수 후 카운터에서 현금으로 결제해 주세요.</p>
+        </div>
+
+        <div class="payment-option">
+            <label>
+                <input type="radio" name="payment-method" value="transfer">
+                <strong>계좌이체</strong>
+            </label>
+            <p>아래 계좌로 주문 금액을 이체해 주세요.</p>
+        </div>
+
+        <div id="cash-info" hidden>
+            <h3>현금 결제 안내</h3>
+            <p>주문 접수 후 카운터에서 결제해 주세요.</p>
+            <p>결제 금액: <strong id="cash-amount">0원</strong></p>
+        </div>
+
+        <div id="transfer-info" hidden>
+            <h3>계좌이체 안내</h3>
+            <p>은행: <span id="bank-name">은행명 입력 예정</span></p>
+            <h2 id="bank-account">계좌번호 입력 예정</h2>
+            <p>예금주: <span id="bank-owner">예금주 입력 예정</span></p>
+
+            <h2>
+                이체 금액:
+                <span id="transfer-amount">0</span>원
+            </h2>
+
+            <p>
+                입금 확인은 음료 수령 시 진행합니다.
+                주문 접수 후 입금해 주세요.
+            </p>
+        </div>
+
+        <button type="button" id="payment-submit-button">
+            주문 접수하기
+        </button>
+    </section>
+
+    <!-- 주문 완료 화면 -->
+    <section id="complete-page" hidden>
+        <h2>주문이 접수되었습니다!</h2>
+
+        <p>주문번호</p>
+        <h1 id="order-number"></h1>
+
+        <p id="complete-route"></p>
+        <p id="complete-message"></p>
+
+        <button id="new-order-button">처음으로</button>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/menu.js"></script>
+
+</body>
+</html>

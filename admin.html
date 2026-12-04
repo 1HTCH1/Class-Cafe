@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLASS CAFE 관리자</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+
+    <header class="admin-header">
+        <div>
+            <h1>CLASS CAFE</h1>
+            <p>ORDER MANAGEMENT</p>
+        </div>
+        <span class="admin-header-label">ADMIN</span>
+    </header>
+
+    <main class="admin-main">
+
+        <!-- 로그인 -->
+        <section id="admin-login" class="admin-login">
+            <div class="admin-login-title">
+                <span>WELCOME BACK</span>
+                <h2>관리자 로그인</h2>
+                <p>CLASS CAFE 주문 관리 시스템</p>
+            </div>
+
+            <form id="login-form">
+                <input
+                    type="email"
+                    id="admin-email"
+                    placeholder="관리자 이메일"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="admin-password"
+                    placeholder="비밀번호"
+                    required
+                >
+
+                <button type="submit" id="login-button">
+                    로그인
+                </button>
+            </form>
+
+            <p id="login-message"></p>
+        </section>
+
+        <!-- 관리자 대시보드 -->
+        <section id="admin-dashboard" hidden>
+
+            <div class="admin-dashboard-top">
+                <div>
+                    <span class="admin-subtitle">ORDER DASHBOARD</span>
+                    <h2>주문 관리</h2>
+                    <p>CLASS CAFE 주문 현황을 관리합니다.</p>
+                </div>
+
+                <div class="admin-top-buttons">
+                    <button id="refresh-button" class="refresh-button">
+                        ↻ 새로고침
+                    </button>
+
+                    <button id="logout-button" class="logout-button">
+                        로그아웃
+                    </button>
+                </div>
+            </div>
+
+            <!-- 실시간 연결 상태 -->
+            <div class="realtime-bar">
+                <span id="realtime-indicator" class="realtime-dot"></span>
+                <span id="realtime-status">실시간 연결 확인 중...</span>
+            </div>
+
+            <!-- 주문 현황 -->
+            <div class="admin-stats">
+
+                <div class="stat-card">
+                    <span>전체 주문</span>
+                    <strong id="total-count">0</strong>
+                    <small>ALL ORDERS</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>제조 대기</span>
+                    <strong id="waiting-count">0</strong>
+                    <small>WAITING</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>제조 중</span>
+                    <strong id="preparing-count">0</strong>
+                    <small>PREPARING</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>제조 완료</span>
+                    <strong id="completed-count">0</strong>
+                    <small>COMPLETED</small>
+                </div>
+
+            </div>
+
+            <!-- 주문 목록 -->
+            <div class="admin-order-heading">
+                <div>
+                    <h3>주문 목록</h3>
+                    <p>접수된 주문을 확인하고 처리하세요.</p>
+                </div>
+            </div>
+
+            <div id="order-list">
+                <p class="empty-orders">주문을 불러오는 중...</p>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>
