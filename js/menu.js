@@ -1,9 +1,11 @@
 
 const menuItems = [
-    { id: 1, name: "연유라떼", price: 3000 },
-    { id: 2, name: "복숭아 아이스티", price: 2000 },
-    { id: 3, name: "아메리카노", price: 2000 },
-    { id: 4, name: "에스프레소", price: 1500 }
+    { id: 1, name: "카페라떼", price: 1200 },
+    { id: 2, name: "연유라떼", price: 1200 },
+    { id: 3, name: "복숭아 아이스티", price: 800 },
+    { id: 4, name: "메론소다", price: 1000 },
+    { id: 5, name: "뻥튀기 바닐라 아이스크림", price: 800 },
+    { id: 6, name: "뻥튀기 초코 아이스크림", price: 1000 }
 ];
 
 // 계좌 정보
@@ -65,12 +67,10 @@ if (source === "qr") {
 const tableDisplay = document.getElementById("table-display");
 const tableNumberDisplay = document.getElementById("table-number");
 
-// 키오스크에서는 테이블 표시 영역 숨김
 if (tableDisplay) {
     tableDisplay.hidden = true;
 }
 
-// QR 주문일 때만 테이블 번호 표시
 if (orderSource === "qr" && tableDisplay && tableNumberDisplay) {
     tableNumberDisplay.textContent = `${tableNumber}번 테이블`;
     tableDisplay.hidden = false;
@@ -454,7 +454,7 @@ document.getElementById("payment-submit-button").addEventListener(
                 <br><br>
                 ${
                     smsConsent
-                        ? "문자 알림 신청이 선택되었습니다. 실제 문자 발송은 추후 연결됩니다."
+                        ? "음료 준비 완료 시 문자 안내를 받을 수 있습니다."
                         : "주문이 정상적으로 접수되었습니다."
                 }
                 <br><br>
