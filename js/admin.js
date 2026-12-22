@@ -1,3 +1,4 @@
+
 const cafeDB = window.supabaseClient;
 
 const loginSection = document.getElementById("admin-login");
@@ -323,7 +324,7 @@ async function loadOrders() {
 }
 
 
-// 주문 상태 변경
+// 주문 상태 변경 및 문자 발송
 async function updateOrder(orderId, changes) {
     const { error } = await cafeDB
         .from("orders")
@@ -333,6 +334,37 @@ async function updateOrder(orderId, changes) {
     if (error) {
         alert("변경 실패: " + error.message);
         return;
+    }
+
+    // 제조 완료인 경우에만 문자 발송
+    if (changes.status === "completed") {
+        const { data, error: smsError } =
+            await cafeDB.functions.invoke("send-order-sms", {
+                body: {
+                    orderId: orderId
+                }
+            });
+
+        if (smsError) {
+            alert(
+                "제조 완료 처리 성공!\n" +
+                "문자 발송 오류: " + smsError.message
+            );
+        } else if (data?.success) {
+            if (data.skipped) {
+                alert("제조 완료 처리 성공!\n문자 수신 미동의 고객입니다.");
+            } else if (data.alreadySent) {
+                alert("제조 완료 처리 성공!\n이미 문자가 발송된 주문입니다.");
+            } else {
+                alert("제조 완료 및 문자 발송 요청 성공!");
+            }
+        } else {
+            alert(
+                "제조 완료 처리 성공!\n" +
+                "문자 발송 실패: " +
+                (data?.error || "발송 결과를 확인해 주세요.")
+            );
+        }
     }
 
     await loadOrders();
