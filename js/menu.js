@@ -10,9 +10,9 @@ const menuItems = [
 
 // 계좌 정보
 const BANK_INFO = {
-    bank: "은행명 입력 예정",
-    account: "계좌번호 입력 예정",
-    owner: "예금주 입력 예정"
+    bank: "카카오뱅크",
+    account: "3333388842251",
+    owner: "주준서"
 };
 
 let cart = [];
